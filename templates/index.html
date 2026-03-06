@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Disease Prediction</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        max-width: 600px;
+        width: 100%;
+        animation: slideIn 0.5s ease-out;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h1 {
+        color: #667eea;
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 2em;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+        animation: fadeIn 0.6s ease-out backwards;
+      }
+
+      .form-group:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .form-group:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .form-group:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .form-group:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      .form-group:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+      .form-group:nth-child(6) {
+        animation-delay: 0.6s;
+      }
+      .form-group:nth-child(7) {
+        animation-delay: 0.7s;
+      }
+      .form-group:nth-child(8) {
+        animation-delay: 0.8s;
+      }
+      .form-group:nth-child(9) {
+        animation-delay: 0.9s;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .description {
+        color: #666;
+        font-size: 0.85em;
+        margin-bottom: 5px;
+        font-style: italic;
+      }
+
+      label {
+        display: block;
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 0.95em;
+      }
+
+      input[type="number"] {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background: white;
+      }
+
+      input[type="number"]:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        transform: translateY(-2px);
+      }
+
+      input[type="number"]:hover {
+        border-color: #764ba2;
+      }
+
+      button {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+      }
+
+      button:active {
+        transform: translateY(-1px);
+      }
+
+      /* Color-coded input borders for different field types */
+      #age {
+        border-left: 4px solid #ff6b6b;
+      }
+      #fever {
+        border-left: 4px solid #ff922b;
+      }
+      #cough {
+        border-left: 4px solid #ffd43b;
+      }
+      #fatigue {
+        border-left: 4px solid #51cf66;
+      }
+      #headache {
+        border-left: 4px solid #339af0;
+      }
+      #chest_pain {
+        border-left: 4px solid #7950f2;
+      }
+      #bp {
+        border-left: 4px solid #e64980;
+      }
+      #glucose_level {
+        border-left: 4px solid #22b8cf;
+      }
+      #nausea {
+        border-left: 4px solid #f06595;
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #e0e0e0;
+        color: #667eea;
+        font-weight: 600;
+        font-size: 0.95em;
+      }
+
+      .footer p {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🏥 Give the details</h1>
+
+      <form action="/process" method="post">
+        <div class="form-group">
+          <label for="age">Age:</label>
+          <p class="description">Enter your age in years</p>
+          <input type="number" id="age" name="age" required />
+        </div>
+
+        <div class="form-group">
+          <label for="fever">Temperature:</label>
+          <p class="description">Enter your body temperature in Fahrenheit</p>
+          <input type="number" id="fever" name="fever" required />
+        </div>
+
+        <div class="form-group">
+          <label for="cough">Cough:</label>
+          <p class="description">Rate your cough severity (0-10 scale)</p>
+          <input type="number" id="cough" name="cough" required />
+        </div>
+
+        <div class="form-group">
+          <label for="fatigue">Fatigue:</label>
+          <p class="description">Rate your fatigue level (0-10 scale)</p>
+          <input type="number" id="fatigue" name="fatigue" required />
+        </div>
+
+        <div class="form-group">
+          <label for="headache">Headache:</label>
+          <p class="description">Rate your headache intensity (0-10 scale)</p>
+          <input type="number" id="headache" name="headache" required />
+        </div>
+
+        <div class="form-group">
+          <label for="chest_pain">Chest Pain:</label>
+          <p class="description">Rate your chest pain level (0-10 scale)</p>
+          <input type="number" id="chest_pain" name="chest_pain" required />
+        </div>
+
+        <div class="form-group">
+          <label for="bp">Systolic Blood Pressure:</label>
+          <p class="description">Enter your systolic blood pressure in mmHg</p>
+          <input type="number" id="bp" name="bp" required />
+        </div>
+
+        <div class="form-group">
+          <label for="glucose_level">Glucose Level:</label>
+          <p class="description">Enter your blood glucose level in mg/dL</p>
+          <input
+            type="number"
+            id="glucose_level"
+            name="glucose_level"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="nausea">Nausea:</label>
+          <p class="description">Rate your nausea level (0-10 scale)</p>
+          <input type="number" id="nausea" name="nausea" required />
+        </div>
+
+        <button type="submit">Submit</button>
+      </form>
+
+      <div class="footer">
+        <p>Created by Soumya Mandal</p>
+      </div>
+    </div>
+  </body>
+</html>
