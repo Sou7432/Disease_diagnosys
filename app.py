@@ -1,12 +1,19 @@
 from flask import Flask, render_template, request
 import pandas as pd
 import joblib
+import os
 
 app = Flask(__name__)
 
-# Load model and encoder
-model = joblib.load("disease_model.pkl")
-label_encoder = joblib.load("label_encoder.pkl")
+# Safe file loading (important for Render)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+model_path = os.path.join(BASE_DIR, "disease_model.pkl")
+encoder_path = os.path.join(BASE_DIR, "label_encoder.pkl")
+
+model = joblib.load(model_path)
+label_encoder = joblib.load(encoder_path)
+
 
 @app.route("/")
 def home():
@@ -26,7 +33,7 @@ def process():
         glucose = float(request.form["glucose_level"])
         nausea = float(request.form["nausea"])
 
-        # ORDER MUST MATCH TRAINING DATA
+        # Feature order must match training
         features = [[
             age, fever, cough, fatigue,
             headache, chest_pain, bp,
@@ -39,7 +46,10 @@ def process():
         return render_template("result.html", disease=disease)
 
     except Exception as e:
-        return str(e)
+        return f"Error: {str(e)}"
 
+
+# Render requires dynamic port
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
